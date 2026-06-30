@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Academy — Learn French with Confidence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Cormorant+Garamond:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#C81E3A;
+    --maroon-deep:#8F0F26;
+    --navy:#0E2440;
+    --gold:#E3B23C;
+    --gold-soft:#F0CD7A;
+    --teal:#1F7A6C;
+    --teal-deep:#155A4F;
+    --cream:#FBF6EC;
+    --cream-deep:#F2E8D2;
+    --ink:#1B1410;
+    --line: rgba(27,20,16,0.12);
+    --nav-bg: rgba(251,246,236,0.88);
+    --heading: var(--navy);
+    --btn-ghost-text: var(--navy);
+    --muted-78: rgba(27,20,16,0.78);
+    --muted-65: rgba(27,20,16,0.65);
+    --muted-60: rgba(27,20,16,0.6);
+    --muted-45: rgba(27,20,16,0.45);
+    --ink:#1B1410;
+    --on-dark:#F7F2E7;
+  }
+  [data-theme="dark"]{
+    --nav-bg: rgba(22,19,16,0.85);
+    --heading: #F0E9DF;
+    --btn-ghost-text: #F0E9DF;
+    --muted-78: rgba(240,233,223,0.82);
+    --muted-65: rgba(240,233,223,0.68);
+    --muted-60: rgba(240,233,223,0.62);
+    --muted-45: rgba(240,233,223,0.48);
+    --ink:#F0E9DF;
+    --maroon:#E0445E;
+    --maroon-deep:#C81E3A;
+    --navy:#0A1626;
+    --gold:#E8BD55;
+    --gold-soft:#F0CD7A;
+    --teal:#34A695;
+    --teal-deep:#5FCBB9;
+    --cream:#161310;
+    --cream-deep:#1F1A15;
+    --ink:#F0E9DF;
+    --line: rgba(240,233,223,0.14);
+  }
+  body{transition:background .4s, color .4s;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  *{transition:background-color .4s, border-color .4s, color .4s;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--maroon);
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 28px;}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 0.7s cubic-bezier(.2,.7,.3,1), transform 0.7s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.6s cubic-bezier(.2,.7,.3,1), transform 0.6s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal-stagger.in-view > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *:nth-child(1){transition-delay:0s;}
+  .reveal-stagger > *:nth-child(2){transition-delay:.06s;}
+  .reveal-stagger > *:nth-child(3){transition-delay:.12s;}
+  .reveal-stagger > *:nth-child(4){transition-delay:.18s;}
+  .reveal-stagger > *:nth-child(5){transition-delay:.24s;}
+  .reveal-stagger > *:nth-child(6){transition-delay:.3s;}
+  .reveal-stagger > *:nth-child(7){transition-delay:.36s;}
+  .reveal-stagger > *:nth-child(8){transition-delay:.42s;}
+  .reveal-stagger > *:nth-child(9){transition-delay:.48s;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--nav-bg);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .3s;
+  }
+  nav.scrolled{box-shadow:0 6px 24px -16px rgba(15,42,74,0.35);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem;color:var(--maroon-deep);text-decoration:none;}
+  .brand-mark{
+    width:38px;height:38px;border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;font-size:0.85rem;color:var(--maroon);
+    background:var(--cream-deep);
+    transition:transform .45s cubic-bezier(.2,.8,.3,1), background .3s, color .3s;
+  }
+  .brand:hover .brand-mark{transform:rotate(18deg) scale(1.08);background:var(--maroon);color:var(--on-dark);}
+  .nav-links{display:flex;gap:34px;font-size:0.92rem;font-weight:500;}
+  .nav-links a{
+    text-decoration:none;color:var(--ink);opacity:0.75;position:relative;
+    padding-bottom:4px;transition:opacity .2s, color .2s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--teal);
+    transition:width .3s cubic-bezier(.2,.8,.3,1);
+  }
+  .nav-links a:hover{opacity:1;color:var(--teal-deep);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--maroon);color:var(--on-dark);padding:11px 22px;border-radius:3px;
+    text-decoration:none;font-size:0.88rem;font-weight:600;letter-spacing:0.02em;
+    transition:background .25s, transform .25s, box-shadow .25s;
+    display:inline-block;
+  }
+  .nav-cta:hover{background:var(--maroon-deep);transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(143,15,38,0.55);}
+  .nav-toggle{display:none;}
+
+  .theme-toggle{
+    width:42px;height:42px;border-radius:50%;border:1.5px solid var(--gold);
+    background:var(--cream-deep);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:1.05rem;transition:transform .4s cubic-bezier(.2,.8,.3,1), background .3s, border-color .3s;
+    flex-shrink:0;
+  }
+  .theme-toggle:hover{transform:rotate(20deg) scale(1.08);background:var(--gold);}
+  .theme-toggle .icon-sun{display:none;}
+  .theme-toggle .icon-moon{display:inline;}
+  [data-theme="dark"] .theme-toggle .icon-sun{display:inline;}
+  [data-theme="dark"] .theme-toggle .icon-moon{display:none;}
+  .nav-right{display:flex;align-items:center;gap:14px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    padding:96px 0 110px;
+    background:
+      radial-gradient(ellipse at 85% 0%, rgba(201,162,75,0.16), transparent 55%),
+      linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;}
+  .hero h1{font-size:3.4rem;line-height:1.06;color:var(--heading);animation:heroUp .8s cubic-bezier(.2,.8,.3,1) both;}
+  .hero h1 em{font-style:italic;color:var(--maroon);font-weight:500;}
+  .hero p.lead{margin-top:22px;font-size:1.12rem;line-height:1.65;max-width:480px;color:var(--muted-78);animation:heroUp .8s .12s cubic-bezier(.2,.8,.3,1) both;}
+  .hero-ctas{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;animation:heroUp .8s .24s cubic-bezier(.2,.8,.3,1) both;}
+  @keyframes heroUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+  .btn-primary{
+    background:var(--maroon);color:var(--on-dark);padding:15px 28px;border-radius:3px;
+    text-decoration:none;font-weight:600;font-size:0.95rem;letter-spacing:0.01em;
+    transition:transform .25s cubic-bezier(.2,.8,.3,1), background .25s, box-shadow .25s;
+    display:inline-block; position:relative; overflow:hidden;
+  }
+  .btn-primary::before{
+    content:"";position:absolute;inset:0;background:var(--teal);
+    transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.2,.8,.3,1);
+    z-index:0;
+  }
+  .btn-primary span{position:relative;z-index:1;}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 28px -12px rgba(143,15,38,0.5);}
+  .btn-primary:hover::before{transform:scaleX(1);}
+  .btn-ghost{
+    border:1.5px solid var(--heading);color:var(--btn-ghost-text);padding:14px 26px;border-radius:3px;
+    text-decoration:none;font-weight:600;font-size:0.95rem;
+    transition:background .25s, transform .25s, border-color .25s, color .25s;display:inline-block;
+  }
+  .btn-ghost:hover{background:var(--maroon);color:var(--on-dark);border-color:var(--maroon);transform:translateY(-3px);}
+
+  .tutor-card{
+    display:flex;align-items:center;gap:16px;background:var(--cream);
+    border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:18px;
+    animation:heroUp .8s .3s cubic-bezier(.2,.8,.3,1) both;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .tutor-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(15,42,74,0.3);}
+  .tutor-photo{
+    width:64px;height:64px;border-radius:50%;object-fit:cover;
+    border:2px solid var(--gold);flex-shrink:0;transition:transform .3s, border-color .3s;
+  }
+  .tutor-card:hover .tutor-photo{transform:scale(1.08) rotate(-3deg);border-color:var(--teal);}
+  .tutor-info h3{font-size:1.05rem;color:var(--heading);}
+  .tutor-info span{display:block;font-size:0.82rem;color:var(--muted-60);margin-top:3px;}
+
+  /* signature: the levels path */
+  .level-path{position:relative;padding:36px 30px;background:var(--navy);border-radius:6px;color:var(--on-dark);animation:heroUp .8s .4s cubic-bezier(.2,.8,.3,1) both;}
+  .level-path .eyebrow2{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-soft);font-size:1.05rem;}
+  .level-path h3{color:var(--on-dark);font-size:1.3rem;margin-top:4px;}
+  .path-row{margin-top:26px;position:relative;}
+  .path-line{position:absolute;left:13px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(201,162,75,0.15));}
+  .level-item{position:relative;padding:0 0 22px 40px;transition:transform .25s;}
+  .level-item:hover{transform:translateX(4px);}
+  .level-item:last-child{padding-bottom:0;}
+  .level-dot{
+    position:absolute;left:0;top:1px;width:27px;height:27px;border-radius:50%;
+    border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;
+    font-size:0.7rem;font-weight:700;color:var(--gold-soft);background:var(--navy);
+    transition:background .3s, border-color .3s, color .3s, transform .3s;
+  }
+  .level-item:hover .level-dot{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:scale(1.15);}
+  .level-item strong{font-family:'Fraunces',serif;font-weight:600;font-size:1.02rem;}
+  .level-item span{display:block;font-size:0.85rem;color:rgba(247,242,231,0.65);margin-top:2px;}
+
+  /* ===== TRUST STRIP ===== */
+  .trust{background:var(--maroon);color:var(--on-dark);padding:16px 0;}
+  .trust .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:0.85rem;letter-spacing:0.03em;text-transform:uppercase;font-weight:500;}
+
+  /* ===== SECTION HEADERS ===== */
+  .section{padding:96px 0;}
+  .section-head{max-width:620px;margin:0 0 56px;}
+  .section-head .eyebrow{display:block;margin-bottom:10px;}
+  .section-head h2{font-size:2.3rem;color:var(--heading);line-height:1.15;}
+
+  /* ===== ABOUT ===== */
+  .about{background:var(--cream-deep);}
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:64px;align-items:start;}
+  .credential-card{
+    background:var(--cream);border:1px solid var(--line);border-radius:6px;padding:30px;
+    transition:transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s;
+  }
+  .credential-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -22px rgba(15,42,74,0.3);}
+  .credential-card h3{font-size:1.15rem;color:var(--maroon-deep);}
+  .credential-list{list-style:none;padding:0;margin:18px 0 0;}
+  .credential-list li{
+    padding:11px 0;border-top:1px solid var(--line);font-size:0.93rem;line-height:1.5;
+    transition:padding-left .25s, color .25s;
+  }
+  .credential-list li:hover{padding-left:6px;color:var(--teal-deep);}
+  .credential-list li:first-child{border-top:none;}
+  .credential-list b{display:block;font-weight:600;color:var(--ink);}
+  .credential-list small{color:var(--muted-60);}
+  .about-text p{font-size:1.04rem;line-height:1.75;color:var(--muted-78);margin:0 0 20px;}
+  .about-text .quote{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--maroon-deep);
+    border-left:2px solid var(--gold);padding-left:22px;margin:30px 0;line-height:1.5;
+  }
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;}
+  .badge{
+    border:1px solid var(--gold);color:var(--maroon-deep);font-size:0.78rem;font-weight:600;
+    padding:7px 14px;border-radius:20px;letter-spacing:0.02em;background:rgba(201,162,75,0.08);
+    transition:background .25s, transform .25s, color .25s, border-color .25s;
+  }
+  .badge:hover{background:var(--gold);color:var(--maroon-deep);transform:translateY(-2px) scale(1.04);border-color:var(--maroon);}
+
+  /* ===== COURSES ===== */
+  .course-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:42px;}
+  .tab-btn{
+    border:1px solid var(--line);background:transparent;color:var(--ink);
+    padding:10px 18px;border-radius:20px;font-size:0.85rem;font-weight:500;cursor:pointer;
+    font-family:'Inter',sans-serif;transition:all .2s;
+  }
+  .tab-btn.active, .tab-btn:hover{background:var(--maroon);border-color:var(--maroon);color:var(--on-dark);}
+  .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .course-card{
+    background:var(--cream);border:1px solid var(--line);border-radius:6px;
+    padding:28px 26px;display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:border-color .3s, transform .35s cubic-bezier(.2,.8,.3,1), box-shadow .35s;
+  }
+  .course-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--maroon),var(--gold));
+    transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.3,1);
+  }
+  .course-card:hover{border-color:var(--gold);transform:translateY(-6px);box-shadow:0 20px 38px -20px rgba(143,15,38,0.4);}
+  .course-card:hover::before{transform:scaleX(1);}
+  .course-num{font-family:'Fraunces',serif;font-size:0.78rem;color:var(--gold);letter-spacing:0.08em;font-weight:600;}
+  .course-card h3{font-size:1.18rem;margin-top:10px;color:var(--heading);}
+  .course-card p.desc{font-size:0.88rem;color:var(--muted-65);margin:10px 0 16px;line-height:1.55;}
+  .course-card ul{list-style:none;padding:0;margin:0 0 16px;flex-grow:1;}
+  .course-card ul li{
+    font-size:0.86rem;padding:6px 0 6px 18px;position:relative;color:var(--muted-78);
+  }
+  .course-card ul li::before{content:"";position:absolute;left:0;top:13px;width:6px;height:1px;background:var(--maroon);}
+  .course-ideal{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.92rem;color:var(--maroon-deep);
+    border-top:1px solid var(--line);padding-top:14px;margin-top:auto;
+  }
+
+  /* ===== PROCESS ===== */
+  .process{background:var(--navy);color:var(--on-dark);}
+  .process .section-head h2{color:var(--on-dark);}
+  .process .eyebrow{color:var(--gold-soft);}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(247,242,231,0.18);}
+  .process-step{padding:30px 24px 0;border-right:1px solid rgba(247,242,231,0.18);transition:transform .3s;}
+  .process-step:hover{transform:translateY(-5px);}
+  .process-step:last-child{border-right:none;}
+  .process-step .pnum{font-family:'Fraunces',serif;font-size:2.1rem;color:var(--gold);font-weight:500;transition:color .3s, transform .3s;display:inline-block;}
+  .process-step:hover .pnum{color:var(--teal);transform:scale(1.12);}
+  .process-step h3{font-size:1.05rem;margin-top:10px;color:var(--on-dark);}
+  .process-step p{font-size:0.87rem;color:rgba(247,242,231,0.65);margin-top:8px;line-height:1.55;}
+
+  /* ===== CONTACT ===== */
+  .contact{background:linear-gradient(180deg,var(--cream-deep),var(--cream));}
+  .contact-card{
+    background:var(--maroon);color:var(--on-dark);border-radius:8px;
+    padding:54px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .contact-card::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    border:1px solid rgba(228,213,168,0.35);
+  }
+  .contact-card h2{color:var(--on-dark);font-size:2rem;line-height:1.2;}
+  .contact-card p{color:rgba(247,242,231,0.8);margin-top:14px;font-size:1rem;line-height:1.6;max-width:420px;}
+  .contact-methods{display:flex;flex-direction:column;gap:18px;}
+  .contact-method{
+    display:flex;align-items:center;gap:14px;background:rgba(247,242,231,0.08);
+    border:1px solid rgba(247,242,231,0.22);border-radius:6px;padding:16px 20px;
+    text-decoration:none;color:var(--on-dark);transition:background .25s, transform .25s, border-color .25s;
+  }
+  .contact-method:hover{background:rgba(247,242,231,0.18);transform:translateX(6px);border-color:var(--gold);}
+  .contact-method .icon{
+    width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--maroon-deep);
+    display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:1.1rem;
+    transition:transform .3s cubic-bezier(.2,.8,.3,1), background .3s;
+  }
+  .contact-method:hover .icon{transform:rotate(-8deg) scale(1.12);background:var(--teal);color:var(--on-dark);}
+  .contact-method b{display:block;font-size:0.95rem;}
+  .contact-method small{display:block;color:rgba(247,242,231,0.65);font-size:0.78rem;margin-top:2px;}
+
+  /* ===== FOOTER ===== */
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer .f-brand{font-family:'Fraunces',serif;font-weight:600;color:var(--maroon-deep);}
+  footer .f-links{display:flex;gap:24px;font-size:0.85rem;}
+  footer .f-links a{text-decoration:none;color:var(--muted-60);}
+  footer .f-note{font-size:0.78rem;color:var(--muted-45);}
+
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .course-grid{grid-template-columns:1fr 1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .process-step{border-bottom:1px solid rgba(247,242,231,0.18);padding-bottom:24px;}
+    .contact-card{grid-template-columns:1fr;padding:40px 30px;}
+    .nav-links{display:none;}
+    .hero h1{font-size:2.5rem;}
+  }
+  @media (max-width:560px){
+    .course-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr;}
+    .trust .wrap{flex-direction:column;}
+    .section{padding:64px 0;}
+    .hero{padding:64px 0 70px;}
+    .contact-card{padding:32px 22px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <span class="brand-mark">FA</span>
+      French Academy
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#process">How it works</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="icon-moon">&#9789;</span>
+        <span class="icon-sun">&#9728;</span>
+      </button>
+      <a href="https://wa.me/918290518633" class="nav-cta">WhatsApp Us</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Bonjour &amp; Welcome</span>
+      <h1>Learn French the way <em>fluent speakers</em> actually learn it.</h1>
+      <p class="lead">From your first "bonjour" to DELF and TEF Canada certification — personal mentorship, real conversation practice, and a study pace built around your goals, online or in person.</p>
+      <div class="hero-ctas">
+        <a href="#courses" class="btn-primary"><span>Explore Courses</span></a>
+        <a href="https://wa.me/918290518633" class="btn-ghost">Book a Free Call</a>
+      </div>
+    </div>
+    <div>
+      <div class="tutor-card">
+        <img src="data:image/jpeg;base64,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" alt="Garima Joshi, French Language Trainer" class="tutor-photo">
+        <div class="tutor-info">
+          <h3>Garima Joshi</h3>
+          <span>French Trainer · TEF Canada &amp; DELF Certified</span>
+        </div>
+      </div>
+      <div class="level-path">
+        <span class="eyebrow2">Your learning journey</span>
+        <h3>From A1 to fluent</h3>
+        <div class="path-row">
+          <div class="path-line"></div>
+          <div class="level-item">
+            <div class="level-dot">A1</div>
+            <strong>Beginner</strong>
+            <span>First words, greetings, everyday basics</span>
+          </div>
+          <div class="level-item">
+            <div class="level-dot">A2</div>
+            <strong>Elementary</strong>
+            <span>Simple conversation, daily routines</span>
+          </div>
+          <div class="level-item">
+            <div class="level-dot">B1</div>
+            <strong>Intermediate</strong>
+            <span>Confident conversation, opinions, travel</span>
+          </div>
+          <div class="level-item">
+            <div class="level-dot">B2</div>
+            <strong>Advanced</strong>
+            <span>Fluent expression, TEF Canada ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span>DELF &amp; TEF Canada Certified Trainer</span>
+    <span>Online &amp; In-Person Classes</span>
+    <span>Personal Mentorship</span>
+    <span>Flexible Timings</span>
+  </div>
+</div>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="credential-card reveal">
+      <h3>Credentials</h3>
+      <ul class="credential-list">
+        <li><b>TEF Canada Trainer</b><small>Indian Institute of Foreign Languages, Bangalore</small></li>
+        <li><b>Cambridge French Teacher</b><small>Delhi Public School, Udaipur</small></li>
+        <li><b>DELF A1 · B1 · B2 Certified</b><small>Official French proficiency certifications</small></li>
+        <li><b>Exchange Program</b><small>Sciences Po Bordeaux, France</small></li>
+        <li><b>MBA, International Business</b><small>Manipal University, Jaipur</small></li>
+        <li><b>BA French (Honours)</b><small>Amity University, Jaipur — 9.4 CGPA</small></li>
+      </ul>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">About Garima</span>
+      <h2 style="margin-top:8px;font-size:2.1rem;color:var(--heading);">Trained in France. Teaching in India. Built around how you actually learn.</h2>
+      <p style="margin-top:20px;">With a background spanning French classrooms in top schools, official DELF and TEF Canada exam coaching, and a study exchange in Bordeaux, every class draws on real teaching methodology — not just textbook French.</p>
+      <p>Whether you're a school student catching up on CBSE French, a professional preparing for a Canadian PR application, or a parent looking for a fun first language for your child, classes are shaped around your actual goal and pace.</p>
+      <div class="quote">"Language sticks when it's spoken, not just studied."</div>
+      <div class="badge-row">
+        <span class="badge">Best Leadership Award</span>
+        <span class="badge">Korean Embassy — Certificate of Honor</span>
+        <span class="badge">IELTS Band 6</span>
+        <span class="badge">Karate Nationals — Gold</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we teach</span>
+      <h2>A course for every learner, every age, every goal.</h2>
+    </div>
+
+    <div class="course-grid reveal-stagger">
+
+      <div class="course-card">
+        <span class="course-num">EXAM PREP</span>
+        <h3>DELF Preparation</h3>
+        <p class="desc">Full preparation across all four official DELF levels.</p>
+        <ul>
+          <li>DELF A1 — Beginner</li>
+          <li>DELF A2 — Elementary</li>
+          <li>DELF B1 — Intermediate</li>
+          <li>DELF B2 — Upper Intermediate</li>
+        </ul>
+        <div class="course-ideal">Ideal for students, professionals &amp; official certification seekers</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">IMMIGRATION</span>
+        <h3>TEF Canada Preparation</h3>
+        <p class="desc">Complete A1–B2 exam preparation for Canadian immigration.</p>
+        <ul>
+          <li>Speaking, Listening, Reading &amp; Writing</li>
+          <li>Grammar &amp; Vocabulary</li>
+          <li>Mock Tests &amp; Exam Strategy</li>
+        </ul>
+        <div class="course-ideal">Ideal for Canadian PR, immigration &amp; citizenship applicants</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">FOUNDATIONS</span>
+        <h3>French Grammar Masterclass</h3>
+        <p class="desc">A focused course to build a rock-solid grammar base.</p>
+        <ul>
+          <li>Grammar rules &amp; sentence structure</li>
+          <li>Verb conjugation &amp; tenses</li>
+          <li>Vocabulary building</li>
+        </ul>
+        <div class="course-ideal">Suitable for beginner to intermediate learners</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">CONVERSATION</span>
+        <h3>Spoken French</h3>
+        <p class="desc">Build real confidence for everyday communication.</p>
+        <ul>
+          <li>Daily conversation practice</li>
+          <li>Pronunciation &amp; fluency</li>
+          <li>Real-life situations</li>
+        </ul>
+        <div class="course-ideal">Ideal for travel, work &amp; personal growth</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">AGES 7–14</span>
+        <h3>French for Kids</h3>
+        <p class="desc">A fun, interactive first language experience for children.</p>
+        <ul>
+          <li>Games &amp; activities</li>
+          <li>Stories &amp; songs</li>
+          <li>Speaking, reading &amp; writing basics</li>
+        </ul>
+        <div class="course-ideal">Designed to keep young learners engaged</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">CAREER</span>
+        <h3>French for Professionals</h3>
+        <p class="desc">Specialised French for the modern workplace.</p>
+        <ul>
+          <li>Business communication</li>
+          <li>Professional email writing</li>
+          <li>Presentation &amp; interview skills</li>
+        </ul>
+        <div class="course-ideal">Ideal for working professionals</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">FAST-TRACK</span>
+        <h3>Summer French Crash Course</h3>
+        <p class="desc">An intensive short-term program for quick, visible progress.</p>
+        <ul>
+          <li>Compressed, focused syllabus</li>
+          <li>For beginners &amp; exam aspirants</li>
+          <li>Daily practice structure</li>
+        </ul>
+        <div class="course-ideal">Perfect for students &amp; working professionals alike</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">CLASS 4–10</span>
+        <h3>School French (CBSE &amp; ICSE)</h3>
+        <p class="desc">Curriculum-aligned tuition for school students.</p>
+        <ul>
+          <li>Homework &amp; curriculum support</li>
+          <li>Grammar &amp; writing practice</li>
+          <li>Exam preparation</li>
+        </ul>
+        <div class="course-ideal">For students in Class 4 through Class 10</div>
+      </div>
+
+      <div class="course-card">
+        <span class="course-num">UNIVERSITY</span>
+        <h3>French for Graduation Level</h3>
+        <p class="desc">Comprehensive coaching aligned to university syllabi.</p>
+        <ul>
+          <li>Literature &amp; grammar</li>
+          <li>Assignment support</li>
+          <li>Oral &amp; semester exam prep</li>
+        </ul>
+        <div class="course-ideal">For undergraduate French students</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap section">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Getting started is simple.</h2>
+    </div>
+    <div class="process-grid reveal-stagger">
+      <div class="process-step">
+        <span class="pnum">01</span>
+        <h3>Reach out</h3>
+        <p>Message on WhatsApp or call to share your goal and current level.</p>
+      </div>
+      <div class="process-step">
+        <span class="pnum">02</span>
+        <h3>Free consultation</h3>
+        <p>A short call to assess your level and recommend the right course.</p>
+      </div>
+      <div class="process-step">
+        <span class="pnum">03</span>
+        <h3>Pick your pace</h3>
+        <p>Choose flexible timings — online or in-person — that fit your schedule.</p>
+      </div>
+      <div class="process-step">
+        <span class="pnum">04</span>
+        <h3>Start learning</h3>
+        <p>Begin with personal mentorship, regular mock tests, and real progress.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <div>
+        <h2>Ready to start speaking French?</h2>
+        <p>New batches starting soon, with flexible timings and both online and in-person options. Reach out for a free consultation call.</p>
+      </div>
+      <div class="contact-methods">
+        <a href="tel:+918290518633" class="contact-method">
+          <span class="icon">&#9742;</span>
+          <span><b>Call</b><small>+91 82905 18633</small></span>
+        </a>
+        <a href="https://wa.me/918290518633" class="contact-method">
+          <span class="icon">&#9993;</span>
+          <span><b>WhatsApp</b><small>+91 82905 18633</small></span>
+        </a>
+        <a href="mailto:garima210503@gmail.com" class="contact-method">
+          <span class="icon">@</span>
+          <span><b>Email</b><small>garima210503@gmail.com</small></span>
+        </a>
+        <a href="https://linkedin.com/in/garimajoshia4164b240" class="contact-method" target="_blank" rel="noopener">
+          <span class="icon">in</span>
+          <span><b>LinkedIn</b><small>View profile</small></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="f-brand">French Academy</span>
+    <div class="f-links">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <span class="f-note">&copy; 2026 French Academy. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered reveal animations
+  const reveals = document.querySelectorAll('.reveal, .reveal-stagger');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav shadow on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 12);
+  });
+  // Dark mode toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  themeToggle.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+</script>
+</body>
+</html>
